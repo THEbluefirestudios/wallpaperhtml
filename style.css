@@ -41,12 +41,19 @@ body {
 .navbar-link {
     display: inline-block;
     font-size: 16px;
-    margin-right: 20px;
-    align-self: left;
-    color: #fff;
+    padding: 6px 12px;
+    margin-right: 4px;
+    border-radius: 6px;
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
     font-weight: bold;
-}   
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.navbar-link:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
 
 #nav-vsep {
     display: inline-block;
@@ -83,6 +90,17 @@ body {
     font-weight: bold;
 }
 
+.main-h1 {
+    text-align: center;
+    
+    
+    margin: 20px auto;
+    color: #fff;
+    font-size: 52px;
+    
+    font-family: "Inter", sans-serif;
+    font-weight: bold;
+}
 
 .main-p {
     text-align: left;
@@ -191,4 +209,24 @@ html {
     margin: 20px auto;
     max-width: 100%;
     height: auto;
+}
+#dwnld-btn {
+    display: flex;
+    width: fit-content;
+    margin: 20px auto;
+}
+#footer {
+    text-align: center;
+    background: #111;
+    opacity: 0.9;
+    color: #fff;
+    font-size: 14px;
+    margin-top: 40px;
+    padding-bottom: 20px;
+    padding-top: 20px;
+    height: auto;
+}
+
+.footer-link {
+    color: #bbb;
 }
