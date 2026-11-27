@@ -1,0 +1,80 @@
+<!--manifest
+name=WallpaperHtml WEBSITE
+description=this is a website not a wallpaper
+thumbnail=thumb.png
+author=BlueFireStudios
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="style.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet"> <!-- let the vibecoded allegations come thru -->
+        <title>Wallpaper.html - Home</title>
+    </head>
+    <body>
+        <video autoplay playsinline muted loop id="background">
+            <source src="bgvid.mp4" type="video/mp4">
+        </video>
+
+        <nav id="top-nav">
+            <img src="icon.png" id="logo">
+            
+            Wallpaper.html
+
+            <div id="nav-vsep">|</div>
+            <a href="index.html" class="navbar-link">Home</a>
+            <a href="shop.html" class="navbar-link">Wallpapers</a>
+            <a href="docs.html" class="navbar-link">Docs</a>
+        </nav>
+
+        <div id="scrollable-part">
+            <img src="main.png" id="main-img">
+            <a href="shop.html">
+                <img src="feature-unique.webp" id="shop-btn">
+            </a>
+            <hr class="hsep">
+                <section class="feature">
+                    <img src="repo.png" class="feature-img">
+                    <div class="feature-text">
+                    <h2 class="main-h2">Open Source on GitHub</h2>
+                        <p class="main-p">Wallpaper.html is an open source project, and you can find the source code on GitHub. Use the button below to visit the repo and feel free to contribute or report issues!</p>
+                        <a href="https://github.com/THEbluefirestudios/wallpaper-html" class="repo-btn">
+                            View Repo
+                            <img src="https://cdn.simpleicons.org/github/white" height="20">
+                        </a>
+                    </div>
+                </section>
+
+            <hr class="hsep">
+            <section class="feature reverse">
+                <img src="easytouse.png" class="feature-img">
+                <div class="feature-text">
+                    <h2 class="main-h2">Easy to Use: For Users</h2>
+                    <p class="main-p">Simply Download from Github or use the button below, and start using!
+                              <br><br>      
+                        No hassle!
+                    </p>
+                    <a href="https://github.com/THEbluefirestudios/wallpaper-html/releases/latest/download/Wallpaper.html.zip" class="download-btn">
+                            Download Now
+                            <img src="https://api.iconify.design/bi/download.svg?color=black" height="20">
+                    </a>
+                </div>
+            </section>
+            <section class="feature">
+                    <img src="easytouse2.png" class="feature-img">
+                    <div class="feature-text">
+                    <h2 class="main-h2">Easy to Use: For Developers</h2>
+                        <p class="main-p">Wallpapers in Wallpaper.html are simple .html files with a manifest comment at the top, so anyone can create and customize their own wallpapers!<br><br>Start making yours by reading the docs below!</p>
+                        <a href="docs.html" class="download-btn"><!-- i used classes for a reason, kid-->
+                            Read the Docs
+                            <img src="https://api.iconify.design/bi/file-earmark-text.svg?color=black" height="20">
+                        </a>
+                    </div>
+                </section>
+        </div>
+    </body>
+</html>
