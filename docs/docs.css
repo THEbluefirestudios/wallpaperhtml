@@ -186,10 +186,10 @@ html {
     transform: scale(0.94);
 }
 
-#main-img {
+.main-img {
     display: block;
-    margin: 0 auto;
-    max-width: 85.1%;
+    margin-left: 20px;
+    max-width: 40%;
     height: auto;
 }
 
@@ -230,7 +230,6 @@ html {
     box-sizing: border-box;
     padding: 24px 16px;
     background-color: rgba(0, 0, 0, 0.6);
-    border-right: 1px solid rgba(255, 255, 255, 0.15);
     overflow-y: auto;
     z-index: 1;
     font-family: "Inter", sans-serif;
@@ -299,4 +298,39 @@ html {
 
 .undecorated-link {
     color: inherit;
+}
+
+.indented-code {
+    background-color: rgba(59, 59, 59, 0.8);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color:rgba(110, 221, 255, 1.0);
+    font-family: "Courier New", Courier, monospace;
+    border: 1px solid rgba(71, 71, 71, 0.9);
+}
+
+.code-block {
+    max-width: 800px;
+    margin: 20px;
+    padding: 14px 18px;
+    box-sizing: border-box;
+    overflow-x: auto;
+    background-color: rgba(59, 59, 59, 0.8);
+    border-radius: 4px;
+    color: rgba(110, 221, 255, 1.0);
+    font-family: "Courier New", Courier, monospace;
+    font-size: 18px;
+    line-height: 1.5;
+    scrollbar-width: thin;
+    scrollbar-color: #666 transparent;
+    border: 1px solid rgba(71, 71, 71, 0.9);
+}
+
+.code-block code {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
 }

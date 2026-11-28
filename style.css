@@ -199,7 +199,7 @@ html {
 
 #main-img {
     display: block;
-    margin: 0 auto;
+    margin: 20px auto;
     max-width: 85.1%;
     height: auto;
 }
@@ -229,4 +229,12 @@ html {
 
 .footer-link {
     color: #bbb;
+}
+
+#dwnld-btn2 {
+    display: flex;
+    position: relative;
+
+    width: fit-content;
+
 }

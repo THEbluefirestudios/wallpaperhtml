@@ -64,11 +64,41 @@ author=BlueFireStudios
             <p class="main-p">
                 If you do not know HTML, CSS, or JavaScript, Learn it! Its EASY, and you can learn it in a few days! I would recommend the <a href="https://www.freecodecamp.org/news/introduction-to-html-basics/" class="undecorated-link">FreeCodeCamp beginner course</a> for you to get started!<br>
                 <em>(Not affiliated, I just think they cool)</em>
-            </p>
-            
-            <h2 class="main-h2">The Manifest:</h2>
-            <hr class="hsep">
+                <br><br>
 
+                Obviously, you also need the Wallpaper.html app to try out your wallpaper, you can download it from the <a href="../index.html" class="undecorated-link">Home page</a>! <br><br>
+            </p>
+            <br>
+            
+            <h2 class="main-h2">The Folder Structure:</h2>
+            <hr class="hsep">
+            <p class="main-p">
+                First, you need to create a folder for your wallpaper, <em>Wallpaper.html wallpapers are folders, not a custom file or such, you can distribute these as .zip archives</em>. <br><br>Name your folder after your wallpaper, then follow the given folder structure:
+            </p>
+            <img src="folderstruct.png" class="main-img">
+            <p class="main-p">
+                Assets can be dumped inside the root directory, or inside an assets folder, just reference it properly in your code. You need a <code class="indented-code"> wallpaper.html</code> file in you wallpaper with a valid manifest for the app to even recognise your wallpaper, otherwise, the app will return an error. <br><br>
+                I recommend using inline CSS and JavaScript instead of seperate files, to keep things neat and simple. <br><br>
+            </p>
+            <h2 class="main-h2">The Manifest:</h2>
+            <p class="main-p">
+                Another thing you need in your wallpaper tohave it recognised is a manifest. Instead of being a seperate <code class="indented-code">manifest.json</code> file, the manifest is a comment at the top of your <code class="indented-code">wallpaper.html</code> file. <br><br>
+                The manifest isplacd at the <em>very top</em> of the file, even before your <code class="indented-code">&lt;!DOCTYPE html&gt;</code> declaration. It contains metatdata for your wallpaper name, author name, description, and thumbnail.<br><br>
+                The manifest is written in a comment block, and looks something like this:
+            </p>
+            <pre class="code-block"><code>&lt;!--manifest
+name=My Wallpaper
+description=cool thing
+thumbnail=thumb.png
+author=you
+--&gt;
+
+
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;hello&lt;/body&gt;
+&lt;/html&gt;
+            </code></pre>
 
 
 
