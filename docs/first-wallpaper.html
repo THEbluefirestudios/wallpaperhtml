@@ -1,0 +1,284 @@
+<!--manifest
+name=WallpaperHtml Docs
+description=this is a website not a wallpaper
+thumbnail=thumb.png
+author=BlueFireStudios
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="docs.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet"> <!-- let the vibecoded allegations come thru -->
+        <title>Wallpaper.html - Docs: Your First Wallpaper!</title>
+        <link rel="icon" type="image/png" href="../icon.png">
+    </head>
+    <body>
+        <video autoplay playsinline muted loop id="background">
+            <source src="../bgvid.mp4" type="video/mp4">
+        </video>
+
+        <nav id="top-nav">
+            <img src="../icon.png" id="logo">
+            
+            Wallpaper.html
+
+            <div id="nav-vsep">|</div>
+            <a href="../index.html" class="navbar-link">Home</a>
+            <a href="../shop.html" class="navbar-link">Wallpapers</a>
+            <a href="../docs/getting-started.html" class="navbar-link">Docs</a>
+        </nav>
+                <aside id="sidebar">
+                    <div class="side-title">Docs</div>
+                    <a href="getting-started.html" class="side-link">1: Getting Started</a>
+                    <p class="curent-page">2: Your First Wallpaper!</p>
+                    <a href="host-api.html" class="side-link">3: The Host API</a>
+                    <a href="performance.html" class="side-link">4: Performance</a>
+                    <a href="installing.html" class="side-link">5: Installing and Troubleshooting</a>
+                    <a href="publishing.html" class="side-link">6: Publishing</a>
+                    <a href="examples.html" class="side-link">7: Examples</a>
+
+                </aside>
+        <div id="scrollable-part">
+            
+            <h1 class="main-h1">  2: Your First Wallpaper!</h1>
+            <hr class="hsep">
+
+            
+
+            <p class="main-p">
+                In this section you will create your first-ever wallpaper! <br><br>
+                This wallpaper will be a simple "image carousel" wallpaper, which will rotate between a bunch of images. <br><br>
+                This tutorial will help you get comfortable with creating wallpaper, before we introduce you to more advanced concepts like the Host <code class="indented-code">WallpaperAPI</code>.<br><br>
+                So without further ado, let's get started! <br><br>
+            </p>
+
+            <h2 class="main-h2">Step 1: The folder setup</h2>
+            <hr class="hsep">
+            <p class="main-p">
+                All good things in life start with a folder, I think someone said that once, err I dont remember... <br><br>
+                So, firstly, create a folder well, anywhere really, I won't judge, and call it something! like <em>my-first-wallpaper</em>! <br><br>
+                Now, inside this folder, create a file called <code class="indented-code">wallpaper.html</code>, and a folder called <code class="indented-code">assets</code>. <br><br>
+                Inside the <code class="indented-code">assets</code> folder, place a few images you want in your carousel, and name them something like <code class="indented-code">image1.png</code>, <code class="indented-code">image2.png</code>, yada yada you must have got it by now.. <br><br>
+                Then, copy a image from the carousel you like, shrink its resolution to 640x360, and place it in the root of your wallpaper folder, and name it something like <code class="indented-code">thumb.png</code>. <br><br>
+                Now open the wallpaper folder you just created in an editor like NeoVim or VSCode.<br><br>
+                Once your folder is open, the folder structure on your editor should look something like this: <br><br>
+            </p>
+            <img src="examplestruct.png" class="main-img">
+            <p class="main-p">
+                Now, we get coding! <br><br>
+            </p>
+            <h2 class="main-h2">Step 2: The HTML</h2>
+            <hr class="hsep">  
+            <p class="main-p">
+                Now, open the <code class="indented-code">wallpaper.html</code> file you created earlier, and first think of a name for the wallpaper, a name for yourself, a description, and recall the name of your thumbnail (thumb.png if you are closely following this tutorial).
+            </p>
+            <pre class="code-block"><code>&lt;!--manifest
+name=The cool name you thought of
+description=the cool description you thought of
+thumbnail=thumb.png or whatever you named your thumbnail
+author=you 👍
+--&gt;</code></pre>
+
+                <p class="main-p">
+                    Now we get to the actual HTML, lets start by adding the <code class="indented-code">&lt;!DOCTYPE html&gt;</code> declaration, and the <code class="indented-code">&lt;html lang="en"&gt;</code> tag, and the <code class="indented-code">&lt;head&gt;</code> tag. <br><br>
+                    Inside the <code class="indented-code">&lt;head&gt;</code> tag, write the <code class="indented-code">&lt;meta charset="UTF-8"&gt;</code> tag, and the <code class="indented-code">&lt;title&gt;</code> tag. (the title is optional)<br><br>
+                    Then, add a opening and closing <code class="indented-code">&lt;style&gt;</code> tag, we will come back here.<br><br>
+                    Finally, close the <code class="indented-code">&lt;head&gt;</code> tag, and open the <code class="indented-code">&lt;body&gt;</code> tag. <br><br>
+                    Your code should look something like this:
+                </p>
+                <pre class="code-block"><code>&lt;!--manifest
+name=The cool name you thought of
+description=the cool description you thought of
+thumbnail=thumb.png or whatever you named your thumbnail
+author=you 👍
+--&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;The cool name you thought of&lt;/title&gt;
+    &lt;style&gt;
+        /* we will come back here */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    /* we are now here */</code></pre>
+                <p class="main-p">
+                    Now, we shall add the images to the file, so that we can rotate between them. <br><br>
+                    To do this, add an <code class="indented-code">&lt;img&gt;</code> tag for each image in your carousel, and set the <code class="indented-code">src</code> attribute to the path of the image. <br><br>
+                    After adding the images, give one image of your choice a class called as <code class="indented-code">active</code>. This will let us know which image is currently being displayed. <br><br>
+                    Your code should look something like this:<br><br>
+
+                </p>
+                <pre class="code-block"><code>&lt;!--manifest
+name=The cool name you thought of
+description=the cool description you thought of
+thumbnail=thumb.png or whatever you named your thumbnail
+author=you 👍
+--&gt;
+                    
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;The cool name you thought of&lt;/title&gt;
+    &lt;style&gt;
+        /* we will come back here */
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;img src="image1.png" class="active"&gt;
+    &lt;img src="image2.png"&gt;
+    &lt;img src="image3.png"&gt;
+    &lt;img src="image4.png"&gt;
+    &lt;img src="image5.png"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                <p class="main-p">
+                    Aaaand you are done with the HTML! <br><br>
+                    Now, we shall move on to the CSS! <br><br>
+                </p>
+                <h2 class="main-h2">Step 3: The CSS</h2>
+                <hr class="hsep">
+                <p class="main-p">
+                    Now, we shall add some CSS to make the wallpaper look good. <br><br>
+                    Go to the <code class="indented-code">&lt;style&gt;</code> tag we added while writing the html. We need to define style for the html and body tags, the images and the active images.<br><br>
+                    In case of html, body: we need no margin, completely fill the screen, and have a black background, with overflow hidden. <br><br>
+                    In case of the non-active images: we need to hide them by setting its opacity to 0, it need to cover the whole screen via object-fit and width and height, and we need a simple opacity transition for a nice fade effect. <br><br>
+                    In case of the active image: we need to set its opacity to 1 so that it is visible, thats it! <br><br>
+                    After adding the CSS, your code should look something like this:
+                </p>
+                <pre class="code-block"><code>&lt;!--manifest
+name=The cool name you thought of
+description=the cool description you thought of
+thumbnail=thumb.png or whatever you named your thumbnail
+author=you 👍
+--&gt;
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Image Carousel&lt;/title&gt;
+    &lt;style&gt;
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        img.active {
+            opacity: 1;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;img src="image1.png" class="active"&gt;
+    &lt;img src="image2.png"&gt;
+    &lt;img src="image3.png"&gt;
+    &lt;img src="image4.png"&gt;
+    &lt;img src="image5.png"&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <p class="main-p">
+                    Aaaand you are done with the CSS! <br><br>
+                    Now, we shall move on to the JavaScript! <br><br>
+                </p>
+                <h2 class="main-h2">Step 4: The JavaScript</h2>
+                <hr class="hsep">
+                <p class="main-p">
+                    Now, we shall add some JavaScript to make the wallpaper rotate between the images. <br><br>
+                    To do this, we need to add a <code class="indented-code">&lt;script&gt;</code> tag before the closing <code class="indented-code">&lt;/body&gt;</code> tag. <br><br>
+                    Inside the <code class="indented-code">&lt;script&gt;</code> tag, we need to get all the images, have a variable to keep track of the current image, and set an interval to change the active image every few seconds. This can be done using no dependencoes and some simple JS<br><br>
+                    After adding the JavaScript, your code should look something like this:<br><br>
+                </p>
+                <pre class="code-block"><code>&lt;!--manifest
+name=Image Carousel
+description=Simple slideshow that fades between images
+thumbnail=thumb.png
+author=BlueFireStudios
+--&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Image Carousel&lt;/title&gt;
+    &lt;style&gt;
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+        }
+
+        img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        img.active {
+            opacity: 1;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;img src="image1.png" class="active"&gt;
+    &lt;img src="image2.png"&gt;
+    &lt;img src="image3.png"&gt;
+    &lt;img src="image4.png"&gt;
+    &lt;img src="image5.png"&gt;
+
+    &lt;script&gt;
+        const images = document.querySelectorAll("img");
+        let current = 0;
+
+        setInterval(() =&gt; {
+            images[current].classList.remove("active");
+            current = (current + 1) % images.length;
+            images[current].classList.add("active");
+        }, 5000);
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            <p class="main-p">
+                And there it is! Your first wallpaper, congratulations! <br><br>
+                You can now test your wallpaper by opening the <code class="indented-code">wallpaper.html</code> file in a browser, and you should see the images rotating every 5 seconds! <br><br>
+                And you can now use and publish your wallpaper on Wallpaper.html! <br><br>
+                In the next section, we will learn about the Host API, which will allow us to create more advanced wallpapers with interactivity and more features! <br><br>
+            </p>
+
+            <div id="docs-nav">
+                <a href="getting-started.html" class="previous-page-link">← Previous: Getting Started</a>
+                <a href="first-wallpaper.html" class="next-page-link">Next: Your First Wallpaper! → </a>
+            </div>
+
+            <div id="footer">
+                Made with ❤️ by <a href="https://thebluefirestudios.github.io/my-portfolio/" class="footer-link">BlueFireStudios</a>
+                <p>Open source under the MIT License.</p>
+                <p>Check out my <a href="https://github.com/THEbluefirestudios" class="footer-link">Github!</a></p>
+            </div>
+        </div>
+    </body>
+</html>

@@ -34,7 +34,7 @@ author=BlueFireStudios
                 <aside id="sidebar">
                     <div class="side-title">Docs</div>
                     <p class="curent-page">1: Getting Started</p>
-                    <a href="using-assets.html" class="side-link">2: How to Use Assets</a>
+                    <a href="first-wallpaper.html" class="side-link">2: Your First Wallpaper!</a>
                     <a href="host-api.html" class="side-link">3: The Host API</a>
                     <a href="performance.html" class="side-link">4: Performance</a>
                     <a href="installing.html" class="side-link">5: Installing and Troubleshooting</a>
@@ -91,14 +91,15 @@ name=My Wallpaper
 description=cool thing
 thumbnail=thumb.png
 author=you
---&gt;
-
-
-&lt;!DOCTYPE html&gt;
-&lt;html&gt;
-&lt;body&gt;hello&lt;/body&gt;
-&lt;/html&gt;
-            </code></pre>
+--&gt;</code></pre>
+            <p class="main-p">
+                The thumbnail is a 640x360 image of your wallpaper, and it is used by the app as a small thumbnail on the card. Only formats supported by the python library <code class="indented-code">PIL</code> are supported for the thumbnail. <br><br>
+                Ensure you are using the '=' and not ':', and that you mention the word manifest at the top, try to stick as close as you can to the example above, and you should be fine. <br><br>
+                Again, the manifest is required for your wallpaper to be recognised by the app, so make sure you have a valid manifest at the very top of your <code class="indented-code">wallpaper.html</code> file.<br><br>
+                In the next section, you will create your first-ever basic "image carousel" wallpaper.<br><br>
+            </p>
+            
+            <a href="first-wallpaper.html" class="next-page-link">Next: Your First Wallpaper! → </a>
 
 
 

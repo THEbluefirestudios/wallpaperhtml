@@ -240,7 +240,6 @@ html {
 .side-title {
     color: rgba(255, 255, 255, 0.5);
     font-size: 12px;
-    letter-spacing: 1.5px;
     margin: 0 0 14px 12px;
 }
 
@@ -257,7 +256,7 @@ html {
 .side-link {
     color: rgba(255, 255, 255, 0.65);
     text-decoration: none;
-    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    transition: background 0.15s ease, color 0.15s ease;
 }
 
 .side-link:hover {
@@ -307,10 +306,12 @@ html {
     color:rgba(110, 221, 255, 1.0);
     font-family: "Courier New", Courier, monospace;
     border: 1px solid rgba(71, 71, 71, 0.9);
+    font-weight: bold;
 }
 
 .code-block {
     max-width: 800px;
+    max-height: 1000px;
     margin: 20px;
     padding: 14px 18px;
     box-sizing: border-box;
@@ -324,6 +325,7 @@ html {
     scrollbar-width: thin;
     scrollbar-color: #666 transparent;
     border: 1px solid rgba(71, 71, 71, 0.9);
+    font-weight: bold;
 }
 
 .code-block code {
@@ -333,4 +335,38 @@ html {
     color: inherit;
     font-family: inherit;
     font-size: inherit;
+}
+
+.next-page-link {
+    display: inline-block;
+    margin: 20px 0 20px 20px;
+    padding: 10px 18px;
+    background-color: rgba(255, 255, 255, 1.0);
+    color: #000;
+    font-size: 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.next-page-link:hover {
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #000;
+}
+
+.previous-page-link {
+    display: inline-block;
+    margin: 20px 0 20px 20px;
+    padding: 10px 18px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.previous-page-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #fff;
 }
