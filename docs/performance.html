@@ -1,0 +1,83 @@
+<!--manifest
+name=WallpaperHtml Docs
+description=this is a website not a wallpaper
+thumbnail=thumb.png
+author=BlueFireStudios
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="docs.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet"> <!-- let the vibecoded allegations come thru -->
+        <title>Wallpaper.html - Docs: Performance</title>
+        <link rel="icon" type="image/png" href="../icon.png">
+    </head>
+    <body>
+        <video autoplay playsinline muted loop id="background">
+            <source src="../bgvid.mp4" type="video/mp4">
+        </video>
+
+        <nav id="top-nav">
+            <img src="../icon.png" id="logo">
+            
+            Wallpaper.html
+
+            <div id="nav-vsep">|</div>
+            <a href="../index.html" class="navbar-link">Home</a>
+            <a href="../shop.html" class="navbar-link">Wallpapers</a>
+            <a href="../docs/getting-started.html" class="navbar-link">Docs</a>
+        </nav>
+                <aside id="sidebar">
+                    <div class="side-title">Docs</div>
+                    <a href="getting-started.html" class="side-link">1: Getting Started</a>
+                    <a href="first-wallpaper.html" class="side-link">2: Your First Wallpaper!</a>
+                    <a href="host-api.html" class="side-link">3: The Host API</a>
+
+                    <p class="curent-page">4: Performance</p>
+                    
+                    
+                    <a href="troubleshooting.html" class="side-link">5: Troubleshooting</a>
+                    <a href="publishing.html" class="side-link">6: Publishing</a>
+                    <a href="examples.html" class="side-link">7: Examples</a>
+
+                </aside>
+            <div id="scrollable-part">
+            
+            <h1 class="main-h1">  4: Performance</h1>
+            <hr class="hsep">
+            <p class="main-p">
+                This is a short section with tips to help improve the performance of your wallpapers, in no particular order, Remember, the wallpaper runs for the whole time the computer is on, so be considerate of the user!
+            </p>
+            <ul class="main-p">
+                <li>Keep number of assets, and file size of assets, to a minimum, convert your assets to .webp or .webm if possile, do lossless compression on your assest, and even a it of lossy compression is fine, as long as your assets don't lose too much quality.</li>
+                <li>A Host API call is expensive, so try to minimize the number of calls you make, and also, 20Hz polling is FINE</li>
+                <li>Keep wallpapers ay 30 FPS, you don't need to extra FPS, 30 FPS is more than enough for a wallpaper, in most use cases.</li>
+                <li>Don't use too many animations, and if you do, make sure they are optimized. AI slop animations are infamous for causing lag so avoid use of AI, atleast for animations</li>
+                <li>Keep videos compressed and looped, like 5 seconds, your video does NOT need to be 4K, a 1440p or even a 1080p video works FINE.</li>
+                <li>'on_scroll' collects scrolll ticks between calls, so you actually don't need to call it every frame, even once a second is fine.</li>
+                <li>'on_desktop' updates at 20Hz, nothing magical is gonna happen if you call it faster than that.</li>
+            </ul>
+
+            <p class="main-p">
+                The app also has a feature to completely pause wallpapers, when the desktop is covered, this is a little performance boost from my side, but that dosen't mean you should NOt optimise!
+            </p>
+
+
+
+            <div id="docs-nav">
+                <a href="host-api.html" class="previous-page-link">← Previous: The Host API</a>
+                <a href="troubleshooting.html" class="next-page-link">Next: Troubleshooting → </a>
+            </div>
+
+            <div id="footer">
+                Made with ❤️ by <a href="https://thebluefirestudios.github.io/my-portfolio/" class="footer-link">BlueFireStudios</a>
+                <p>Open source under the MIT License.</p>
+                <p>Check out my <a href="https://github.com/THEbluefirestudios" class="footer-link">Github!</a></p>
+            </div>
+        </div>
+    </body>
+</html>

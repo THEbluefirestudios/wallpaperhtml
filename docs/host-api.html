@@ -1,0 +1,334 @@
+<!--manifest
+name=WallpaperHtml Docs
+description=this is a website not a wallpaper
+thumbnail=thumb.png
+author=BlueFireStudios
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="docs.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet"> <!-- let the vibecoded allegations come thru -->
+        <title>Wallpaper.html - Docs: The Host API</title>
+        <link rel="icon" type="image/png" href="../icon.png">
+    </head>
+    <body>
+        <video autoplay playsinline muted loop id="background">
+            <source src="../bgvid.mp4" type="video/mp4">
+        </video>
+
+        <nav id="top-nav">
+            <img src="../icon.png" id="logo">
+            
+            Wallpaper.html
+
+            <div id="nav-vsep">|</div>
+            <a href="../index.html" class="navbar-link">Home</a>
+            <a href="../shop.html" class="navbar-link">Wallpapers</a>
+            <a href="../docs/getting-started.html" class="navbar-link">Docs</a>
+        </nav>
+                <aside id="sidebar">
+                    <div class="side-title">Docs</div>
+                    <a href="getting-started.html" class="side-link">1: Getting Started</a>
+                    <a href="first-wallpaper.html" class="side-link">2: Your First Wallpaper!</a>
+
+                    <p class="curent-page">3: The Host API</p>
+                    
+                    <a href="performance.html" class="side-link">4: Performance</a>
+                    <a href="troubleshooting.html" class="side-link">5: Troubleshooting</a>
+                    <a href="publishing.html" class="side-link">6: Publishing</a>
+                    <a href="examples.html" class="side-link">7: Examples</a>
+
+                </aside>
+            <div id="scrollable-part">
+            
+            <h1 class="main-h1">  3: The Host API</h1>
+            <hr class="hsep">
+            <p class="main-p">
+                Now obviously a perk of any wallpaper app for that matter is interactible wallpapers, but there is one issue: when the wallpaper is placed behind the desktop you can't exactly interact with it can you? <br><br>
+                A button will not work - try it! <br><br>
+                So how do we fix this? Well thats what the HostAPI is for! It watches the mouse and the time and sends it to the wallpaper so that it can react to it! <br><br>
+                The HostAPI is a JavaScript API with four simple methods: <br><br>
+            </p>
+            <table class="docs-table">
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Function</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>get_mouse_pos()</code></td>
+                        <td>Cursor position and screen size.</td>
+                    </tr>
+                    <tr>
+                        <td><code>get_datetime()</code></td>
+                        <td>Current local date and time.</td>
+                    </tr>
+                    <tr>
+                        <td><code>get_mouse_buttons()</code></td>
+                        <td>Which buttons are currently held, and if the cursor is even on the desktop.</td>
+                    </tr>
+                    <tr>
+                        <td><code>get_scroll()</code></td>
+                        <td>How many scroll ticks happened since you last called it.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 class="main-h2">Getting access to the API</h2>
+            <hr class="hsep">
+            <p class="main-p">
+                The API shows up at <code class="indented-code">window.pywebview.api</code> once the page has loaded. Every method is async and returns a Promise, so use <code class="indented-code">await</code> or <code class="indented-code">.then()</code>.
+                Don't call it right at page load. It might not exist yet. Wait for the <code class="indented-code">pywebviewready</code> event: (snippet for reference)
+            </p>
+            <pre class="code-block"><code>function whenApiReady() {
+  return new Promise(resolve => {
+    if (window.pywebview && window.pywebview.api) {
+      resolve(window.pywebview.api);
+    } else {
+      window.addEventListener("pywebviewready", () => resolve(window.pywebview.api));
+    }
+  });
+}
+
+whenApiReady().then(api => {
+  api.get_datetime().then(console.log);
+});
+                    
+                </code></pre>
+
+            <p class="main-p">
+                All the examples below assume you grabbed the API like this.<br><br>
+                Now we move onto the detailed explanation of each method, and how to use them.<br><br>
+            </p>
+
+            <h2 class="main-h2"><code>get_mouse_pos()</code></h2>
+            <hr class="hsep">
+            <p class="main-p">
+                This method returns mouse position and screen dimensions: <br><br>
+                So: <code class="indented-code">const pos = await api.get_mouse_pos();</code> will return an object like this: <br><br>
+            </p>
+                <pre class="code-block"><code>{ x: 1234, y: 567, w: 1920, h: 1080 }</code></pre>
+            <p class="main-p">
+                x and y are mouse coords on the <em>primary screen</em>, not your wallpaper page, and w and h are the width and height of the primary screen. <br><br>
+                If the mouse is not on the primary screen, x and y will be negative or greater than the screen width or height. WALLPAPER.HTML (sadly) DOES NOT SUPPORT MULTIPLE SCREENS.<br><br>
+                If you do expect cases like these, clamp the values to the screen size<br><br>
+                This works anywhere, even when the cursor is over another app's window. If you only care about the desktop, check for  <code class="indented-code">on_desktop</code> from <code class="indented-code">get_mouse_buttons()</code> (you will understand later what this is).<br><br>
+            </p>
+            <h2 class="main-h2"><code>get_datetime()</code></h2>
+            <hr class="hsep">
+            <p class="main-p">
+                This method returns the local date and time in (almost, forget month name plz) every format you will ever need. <br><br>
+                Here is everything it returns: <br><br>
+            </p>
+        <table class="docs-table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>iso</code></td>
+                        <td>string</td>
+                        <td>Full ISO timestamp, like <code>2026-11-30T14:05:09.123456</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>year</code></td>
+                        <td>int</td>
+                        <td>Four digit year</td>
+                    </tr>
+                    <tr>
+                        <td><code>month</code></td>
+                        <td>int</td>
+                        <td>1 to 12</td>
+                    </tr>
+                    <tr>
+                        <td><code>day</code></td>
+                        <td>int</td>
+                        <td>Day of month</td>
+                    </tr>
+                    <tr>
+                        <td><code>hour</code></td>
+                        <td>int</td>
+                        <td>0 to 23</td>
+                    </tr>
+                    <tr>
+                        <td><code>minute</code></td>
+                        <td>int</td>
+                        <td>0 to 59</td>
+                    </tr>
+                    <tr>
+                        <td><code>second</code></td>
+                        <td>int</td>
+                        <td>0 to 59</td>
+                    </tr>
+                    <tr>
+                        <td><code>weekday</code></td>
+                        <td>int</td>
+                        <td>0 is Monday, 6 is Sunday</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="main-p">
+                So calling this method like <code class="indented-code">const dt = await api.get_datetime();</code> will return an object like this: <br><br>
+            </p>
+
+            <pre class="code-block"><code>{
+  "iso": "2026-11-30T14:05:09.123456",
+  "year": 2026,
+  "month": 11,
+  "day": 30,
+  "hour": 14,
+  "minute": 5,
+  "second": 9,
+  "weekday": 0
+}</code></pre>
+            <p class="main-p">
+                WARNING: THE WEKDAY NUMBER FOLLOWS THE PYTHON STANDARD, NOT JAVASCRIPT STANDARD, SO MONDAY IS 0 AND SUNDAY IS 6. SUNDAY IS NOT 0, I REPEAT, SUNDAY IS NOT 0<br><br>
+            </p>
+            <h2 class="main-h2"><code>get_mouse_buttons()</code></h2>
+            <hr class="hsep">
+            <p class="main-p">
+                This method returns which mouse buttons are currently held down, and also if the cursor is on the desktop. Here is what in returns, tablulated (if u liek organisation)<br><br>
+            </p>
+            <table class="docs-table">
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Type</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>left</code></td>
+                        <td>bool</td>
+                        <td>Left button is down</td>
+                    </tr>
+                    <tr>
+                        <td><code>right</code></td>
+                        <td>bool</td>
+                        <td>Right button is down</td>
+                    </tr>
+                    <tr>
+                        <td><code>middle</code></td>
+                        <td>bool</td>
+                        <td>Middle button is down</td>
+                    </tr>
+                    <tr>
+                        <td><code>held</code></td>
+                        <td>string or null</td>
+                        <td><code>"left"</code>, <code>"right"</code> or <code>"middle"</code>, or <code>null</code> if nothing is down</td>
+                    </tr>
+                    <tr>
+                        <td><code>on_desktop</code></td>
+                        <td>bool</td>
+                        <td>Cursor is currently over the desktop, not over another window</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="main-p">
+                So, calling this method like <code class="indented-code">const buttons = await api.get_mouse_buttons();</code> will return an object like this: (provided user has left-clicked, and cursor is on desktop)<br><br>
+            </p>
+            <pre class="code-block"><code>{
+  "left": true,
+  "right": false,
+  "middle": false,
+  "held": "left",
+  "on_desktop": true
+}</code></pre>
+            <p class="main-p">
+                'held' only reports one button, so if multiple buttons are held, it will report the first one from this hierarchy: left, right, middle. <br><br>
+                So if all are held, it returns 'left', if right and middle are held, it returns 'right', and if only middle is held, it returns 'middle'. <br><br>
+                If no buttons are held, it returns null. <br><br>
+                'on_desktop' updates about 20 times a second for optimisation, so it can lag a tiny bit behind the cursor.<br><br>
+            </p>
+
+            <h2 class="main-h2"><code>get_scroll()</code></h2>
+            <hr class="hsep">
+            <p class="main-p">
+                This method returns how many scroll ticks happened since you last called it. <br><br>
+                So, calling this method like <code class="indented-code">const scroll = await api.get_scroll();</code> will return an object like this: <br><br>
+            </p>
+            <pre class="code-block"><code>{
+  "up": 3,
+  "down": 0
+}</code></pre>
+            <p class="main-p">
+                This means that the user scrolled up 3 ticks and down 0 ticks since you last called this method. <br><br>
+                If you call it again, it will return 0 for both, until the user scrolls again. <br><br>
+                This is useful for things like zooming in and out, or scrolling through a list in your wallpaper <br><br>
+                Only scrolling done while the cursor is over the desktop is counted, both up and down values are non-negative integers.<br><br>
+            </p>
+            <h2 class="main-h2">Miscelleanous / Good-to-knows</h2>
+            <hr class="hsep">
+            <p class="main-p">
+                - If the wallpaper process is started on its own, without the main app running, the shared state doesn't exist. get_scroll() returns zeros and on_desktop is always false. The mouse position, buttons and datetime still work. In short, it breaks completely, Please run the main app when testing scroll or desktop detection.<br><br>
+                - When the desktop is fully covered by a fullscreen or maximized window, the wallpaper process is paused, so your page stops running until the desktop shows again. Don't rely on timers, use the get_datetime() method instead. This can be turned off with the "Pause wallpaper on fullscreened app" setting, by the user, not you.<br><br>
+                - Autoplay is allowed, so videos with audio start without interaction, you dont need to use the 'muted' attribute alongside 'autoplay' and  'playsinline'.<br><br>
+                - Wallpapers are NOT allowed network access.
+            </p>
+
+            <h2 class="main-h2">Examples</h2>
+            <hr class="hsep">
+            <p class="main-p">
+                Here are some examples of how to use the HostAPI methods. (assuming you have done setup as shown in the above sections)<br><br>
+                Heres a parallax:<br><br>
+            </p>
+            <pre class="code-block"><code>function draw(pos) {
+  const nx = pos.x / pos.w - 0.5;
+  const ny = pos.y / pos.h - 0.5;
+  layer.style.transform = `translate(${nx * -30}px, ${ny * -30}px)`;
+}</code></pre>
+            <p class="main-p">
+                Heres a clock:<br><br>
+            </p>
+            <pre class="code-block"><code>async function tick(api) {
+  const t = await api.get_datetime();
+  const hh = String(t.hour).padStart(2, "0");
+  const mm = String(t.minute).padStart(2, "0");
+  clock.textContent = `${hh}:${mm}`;
+}</code></pre>
+            <p class="main-p">
+                Heres a scroll to zoom thingy:<br><br>
+            </p>
+            <pre class="code-block"><code>let zoom = 1;
+
+function draw(pos, btn, scroll) {
+  zoom += (scroll.up - scroll.down) * 0.05;
+  zoom = Math.min(3, Math.max(0.5, zoom));
+  scene.style.transform = `scale(${zoom})`;
+}</code></pre>
+
+            <p class="main-p">
+                So well now you know how to use the HostAPI, go forth and make some cool wallpapers! <br><br>
+            </p>
+
+                
+
+
+
+            <div id="docs-nav">
+                <a href="first-wallpaper.html" class="previous-page-link">← Previous: Your First Wallpaper!</a>
+                <a href="performance.html" class="next-page-link">Next: Performance → </a>
+            </div>
+
+            <div id="footer">
+                Made with ❤️ by <a href="https://thebluefirestudios.github.io/my-portfolio/" class="footer-link">BlueFireStudios</a>
+                <p>Open source under the MIT License.</p>
+                <p>Check out my <a href="https://github.com/THEbluefirestudios" class="footer-link">Github!</a></p>
+            </div>
+        </div>
+    </body>
+</html>

@@ -370,3 +370,26 @@ html {
     background-color: rgba(255, 255, 255, 0.12);
     color: #fff;
 }
+
+.docs-table {
+    width: 100%;
+    max-width: 800px;
+    border-collapse: collapse;
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    margin: 20px;
+    border-width: 3px;
+    background-color: rgba(35, 35, 35, 0.75);
+    color: #fff;
+}
+
+th,
+td {
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    text-align: left;
+}
+
+th {
+    background: rgba(22, 22, 22, 0.85); 
+}
