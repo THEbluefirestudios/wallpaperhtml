@@ -1,0 +1,198 @@
+<!--manifest
+name=WallpaperHtml Docs
+description=this is a website not a wallpaper
+thumbnail=thumb.png
+author=BlueFireStudios
+-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="docs.css">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet"> <!-- let the vibecoded allegations come thru -->
+        <title>Wallpaper.html - Docs: Troubleshooting</title>
+        <link rel="icon" type="image/png" href="../icon.png">
+    </head>
+    <body>
+        <video autoplay playsinline muted loop id="background">
+            <source src="../bgvid.mp4" type="video/mp4">
+        </video>
+
+        <nav id="top-nav">
+            <img src="../icon.png" id="logo">
+            
+            Wallpaper.html
+
+            <div id="nav-vsep">|</div>
+            <a href="../index.html" class="navbar-link">Home</a>
+            <a href="../shop.html" class="navbar-link">Wallpapers</a>
+            <a href="../docs/getting-started.html" class="navbar-link">Docs</a>
+        </nav>
+                <aside id="sidebar">
+                    <div class="side-title">Docs</div>
+                    <a href="getting-started.html" class="side-link">1: Getting Started</a>
+                    <a href="first-wallpaper.html" class="side-link">2: Your First Wallpaper!</a>
+                    <a href="host-api.html" class="side-link">3: The Host API</a>
+                    <a href="performance.html" class="side-link">4: Performance</a>
+
+                    <p class="curent-page">5: Troubleshooting</p>
+
+                    <a href="publishing.html" class="side-link">6: Publishing</a>
+
+                </aside>
+            <div id="scrollable-part">
+            
+            <h1 class="main-h1">  5: Troubleshooting</h1>
+            <hr class="hsep">
+            <p class="main-p">
+                Ok so something broke. Dont panic, it happens to everyone. <br><br>
+                This section is ONLY about stuff that goes wrong while you are <em>making</em> a wallpaper. I grouped the errors by when you will run into them: adding the wallpaper, launching it, calling the Host API, how it acts while its running, and loading assets. <br><br>
+                Quick heads up before we start: the wallpaper runs as its own hidden process, so there are NO error popups when it breaks. Thats the whole reason this page exists. <br><br>
+                Find your problem in the table (if u liek organisation), then jump to its group: <br><br>
+            </p>
+
+            <table class="docs-table">
+                <thead>
+                    <tr>
+                        <th>What you see</th>
+                        <th>Where to look</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Wallpaper is missing from the app's list</td>
+                        <td><a href="#adding" class="undecorated-link">Adding your wallpaper</a></td>
+                    </tr>
+                    <tr>
+                        <td>"That folder has no wallpaper.html file."</td>
+                        <td><a href="#adding" class="undecorated-link">Adding your wallpaper</a></td>
+                    </tr>
+                    <tr>
+                        <td>"A wallpaper with that folder name already exists."</td>
+                        <td><a href="#adding" class="undecorated-link">Adding your wallpaper</a></td>
+                    </tr>
+                    <tr>
+                        <td>"Invalid wallpaper: the manifest is missing or has no name."</td>
+                        <td><a href="#adding" class="undecorated-link">Adding your wallpaper</a></td>
+                    </tr>
+                    <tr>
+                        <td>"No preview" on the card, or the whole list is broken</td>
+                        <td><a href="#adding" class="undecorated-link">Adding your wallpaper</a></td>
+                    </tr>
+                    <tr>
+                        <td>You hit Set and the desktop shows nothing</td>
+                        <td><a href="#launching" class="undecorated-link">Launching</a></td>
+                    </tr>
+                    <tr>
+                        <td>Blank wallpaper and no error anywhere</td>
+                        <td><a href="#launching" class="undecorated-link">Launching</a></td>
+                    </tr>
+                    <tr>
+                        <td>Your edits don't show up</td>
+                        <td><a href="#launching" class="undecorated-link">Launching</a></td>
+                    </tr>
+                    <tr>
+                        <td><code>window.pywebview</code> is undefined, or you got <code>Promise {}</code></td>
+                        <td><a href="#api" class="undecorated-link">Host API calls</a></td>
+                    </tr>
+                    <tr>
+                        <td>Scroll is always 0, or <code>on_desktop</code> is always false</td>
+                        <td><a href="#api" class="undecorated-link">Host API calls</a></td>
+                    </tr>
+                    <tr>
+                        <td>Hover, click and scroll listeners never fire</td>
+                        <td><a href="#behavior" class="undecorated-link">Behavior while running</a></td>
+                    </tr>
+                    <tr>
+                        <td>Wallpaper freezes when a window is open</td>
+                        <td><a href="#behavior" class="undecorated-link">Behavior while running</a></td>
+                    </tr>
+                    <tr>
+                        <td>Images, fonts or scripts from the internet don't load</td>
+                        <td><a href="#assets" class="undecorated-link">Assets</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 class="main-h2" id="adding">Adding your wallpaper</h2>
+            <hr class="hsep">
+            <p class="main-p">
+                These all happen before your wallpaper even runs, the app checks your folder and your manifest first. Heres what each one means: <br><br>
+            </p>
+            <ul class="main-p">
+                <li><em>"That folder has no wallpaper.html file."</em> The file has to be named EXACTLY <code class="indented-code">wallpaper.html</code> and sit directly in the folder you pick, not in some subfolder. <br><br></li>
+                <li><em>"A wallpaper with that folder name already exists."</em> The folder name is the wallpaper's ID, so no two wallpapers can share one. Rename your folder, or delete the old one from the app first. <br><br></li>
+                <li><em>"Invalid wallpaper: the manifest is missing or has no name."</em> The manifest has to be at the <em>very top</em> of the file, start with <code class="indented-code">&lt;!--manifest</code>, have one <code class="indented-code">key=value</code> per line, and have a <code class="indented-code">name</code>. If there is no name, the app thinks your wallpaper is "Untitled" and deletes the copy it just made (rude, but fair). Also its '=' and not ':', I said it before and I will say it again. <br><br></li>
+                <li><em>Its in the wallpapers folder but not in the list.</em> Same thing, no name means its hidden. Also make sure your folder sits directly inside <code class="indented-code">wallpapers</code>, not inside another folder. <br><br></li>
+                <li><em>The whole list is empty or the Wallpapers screen breaks.</em> Yeah this one hurts. The app reads every <code class="indented-code">wallpaper.html</code> to get its manifest, so ONE badly saved file can break the list for ALL wallpapers. Save your HTML as UTF-8 plz. <br><br></li>
+                <li><em>"No preview" on the card.</em> The thumbnail path is relative to your wallpaper's folder. If the app cant find the file, there is no error, it just says "No preview", so check your spelling, extension and subfolder. If it DOES find the file but its a format <code class="indented-code">PIL</code> cant open, the list breaks instead. Just use a normal 640x360 png or jpg and you will be fine. <br><br></li>
+            </ul>
+
+            <h2 class="main-h2" id="launching">Launching</h2>
+            <hr class="hsep">
+            <p class="main-p">
+                You hit Set and... nothing. Heres what could be going on: <br><br>
+            </p>
+            <ul class="main-p">
+                <li><em>"A handle is invalid, not attaching."</em> The wallpaper process couldn't find its own window, or the desktop window, so it gave up and closed itself. Usual suspects are Explorer not running, a really slow startup, or the WebView2 runtime not being installed. <br><br></li>
+                <li><em>"Manifest for wallpaper ... is missing or invalid."</em> Same manifest rules as above, except here the process just quietly exits. No popup, nothing. <br><br></li>
+                <li><em>Blank screen and no message at all.</em> Your page probably loaded and then hit a JavaScript error. There are no devtools in the wallpaper window (sadly), so errors are invisible. Paste this in while you are developing, it prints errors right on the wallpaper: <br><br></li>
+            </ul>
+            <pre class="code-block"><code>window.addEventListener("error", e => {
+  const box = document.createElement("pre");
+  box.style.cssText = "position:fixed;top:0;left:0;z-index:99999;color:#f55;background:#000;padding:8px;margin:0";
+  box.textContent = e.message + " (line " + e.lineno + ")";
+  document.body.appendChild(box);
+});</code></pre>
+            <ul class="main-p">
+                <li><em>I want to see the printed error messages.</em> Run the app's script from a terminal with <code class="indented-code">--wallpaper</code> at the end, like <code class="indented-code">python main.py --wallpaper</code>. It launches whichever wallpaper is currently set, and everything it prints shows up in your terminal. <br><br></li>
+                <li><em>My edits aren't showing up.</em> The page is only loaded once, when the wallpaper process starts. Hit Unset, then Set again and it will reload. <br><br></li>
+                <li><em>My wallpaper vanished after Explorer restarted.</em> It only attaches to the desktop once, at launch, so when Explorer dies it takes your wallpaper with it. Unset and Set again. <br><br></li>
+            </ul>
+
+            <h2 class="main-h2" id="api">Host API calls</h2>
+            <hr class="hsep">
+            <ul class="main-p">
+                <li><em><code>window.pywebview</code> is undefined.</em> You called it too early. Wait for the <code class="indented-code">pywebviewready</code> event, or just use the <code class="indented-code">whenApiReady()</code> snippet from the Host API section. It is also undefined if you open your HTML in a normal browser, since the API only exists inside the app. <br><br></li>
+                <li><em>I got <code>Promise {}</code> instead of my data.</em> Every method is async. You forgot <code class="indented-code">await</code> (or <code class="indented-code">.then()</code>), we have all been there. <br><br></li>
+                <li><em>Scroll is always 0, or <code>on_desktop</code> is always false.</em> Those two come from shared memory that the main app creates. If your wallpaper runs without the app (like <code class="indented-code">--wallpaper</code> from a terminal), they fall back to zeros. Run the full app when testing them. <br><br></li>
+                <li><em>Scroll ticks go missing.</em> <code class="indented-code">get_scroll()</code> resets every time you call it, so if two parts of your code call it, they steal ticks from each other. Call it from ONE place only. <br><br></li>
+                <li><em>Clicks fire while the user is in another app.</em> Buttons are read globally, so check <code class="indented-code">on_desktop</code> too. <br><br></li>
+                <li><em>My day of the week is off by one.</em> <code class="indented-code">weekday</code> has Monday as 0, not Sunday like JavaScript. I REPEAT, SUNDAY IS NOT 0. <br><br></li>
+            </ul>
+
+            <h2 class="main-h2" id="behavior">Behavior while running</h2>
+            <hr class="hsep">
+            <ul class="main-p">
+                <li><em>My hover, click and scroll listeners no work.</em> Remember the button that doesn't work? Yeah, the wallpaper sits behind the desktop icons, so it never gets real mouse events. Use the Host API for mouse and scroll instead, thats what it is for! <br><br></li>
+                <li><em>The wallpaper freezes when I open a window.</em> Thats the pause feature doing its job. When visible windows cover the whole desktop, the app suspends the wallpaper process, so your timers and animations stop until the desktop is visible again. It checks about once a second, so it can lag a bit. Under the hood it checks a 24 by 14 grid of points over the screen, so a few windows tiled together can trigger it too, not just one maximized window. The user can turn it off with "Pause wallpaper on fullscreened app" in Settings, but you cant, so design around it. <br><br></li>
+                <li><em>Mouse coordinates look wrong.</em> The wallpaper window is sized to the primary screen once, when the app starts. A cursor on another monitor gives negative values or values bigger than <code class="indented-code">w</code> and <code class="indented-code">h</code> (WALLPAPER.HTML STILL DOES NOT SUPPORT MULTIPLE SCREENS), so clamp them. If you change your resolution or scaling, restart the app. <br><br></li>
+            </ul>
+
+            <h2 class="main-h2" id="assets">Assets</h2>
+            <hr class="hsep">
+            <ul class="main-p">
+                <li><em>Images, fonts or scripts from the internet don't load.</em> On purpose! Wallpapers are NOT allowed network access, only localhost works. Put everything inside your wallpaper folder and use relative paths. That includes Google Fonts, download the font files and ship them with your wallpaper. <br><br></li>
+                <li><em><code>fetch()</code> on a local file fails.</em> Your page is opened from a file path, and browsers usually block <code class="indented-code">fetch()</code> for local files. Just put your data straight in the HTML, or load it with a <code class="indented-code">&lt;script&gt;</code> tag instead. <br><br></li>
+            </ul>
+            <p class="main-p">
+                Still stuck? Open an issue on the <a href="https://github.com/THEbluefirestudios/wallpaper-html" class="undecorated-link">GitHub repository</a> and tell me what you are seeing (and which group above you think it belongs to). I will try to help, no promises tho! <br><br>
+                Anyway, go forth and fix your wallpapers! <br><br>
+            </p>
+
+            <div id="docs-nav">
+                <a href="performance.html" class="previous-page-link">← Previous: Performance</a>
+                <a href="publishing.html" class="next-page-link">Next: Publishing → </a>
+            </div>
+
+            <div id="footer">
+                Made with ❤️ by <a href="https://thebluefirestudios.github.io/my-portfolio/" class="footer-link">BlueFireStudios</a>
+                <p>Open source under the MIT License.</p>
+                <p>Check out my <a href="https://github.com/THEbluefirestudios" class="footer-link">Github!</a></p>
+            </div>
+        </div>
+    </body>
+</html>
